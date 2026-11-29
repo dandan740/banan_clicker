@@ -1,0 +1,7 @@
+{
+  "name": "banan_clicker",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
