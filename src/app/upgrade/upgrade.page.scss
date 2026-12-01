@@ -1,0 +1,199 @@
+:host {
+  --ink: #263c28;
+  --muted: #829080;
+  --leaf: #397344;
+  --cream: #fffaf0;
+  display: block;
+}
+
+ion-content {
+  --background: var(--cream);
+}
+
+ion-toolbar {
+  --background: var(--cream);
+  --color: var(--ink);
+  --min-height: 60px;
+}
+
+ion-title {
+  font-size: 19px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.game-shell {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 18px 22px 90px;
+  color: var(--ink);
+}
+
+.upgrades-page {
+  flex: 1;
+}
+
+.eyebrow {
+  margin: 7px 0 8px;
+  color: var(--leaf);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.section-intro {
+  margin: 7px 0 21px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.upgrade-list {
+  display: grid;
+  gap: 11px;
+}
+
+.upgrade-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 11px;
+  border: 1px solid #ede8d9;
+  border-radius: 17px;
+  background: #fff;
+}
+
+.upgrade-icon {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  place-items: center;
+  border-radius: 13px;
+  background: #f3f5e8;
+  font-size: 23px;
+}
+
+.upgrade-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.upgrade-info h2 {
+  margin: 0 0 3px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.upgrade-info p {
+  margin: 0 0 5px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.upgrade-level {
+  color: var(--leaf);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+.buy-button {
+  display: grid;
+  gap: 3px;
+  min-width: 75px;
+  padding: 9px 7px;
+  border: 0;
+  border-radius: 11px;
+  background: #e8f1df;
+  color: var(--leaf);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.buy-button strong {
+  font-size: 10px;
+}
+
+.buy-button:disabled {
+  background: #f3f2ee;
+  color: #aaa99f;
+  cursor: not-allowed;
+}
+
+.wallet {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 17px;
+  padding: 13px;
+  border-radius: 15px;
+  background: #fff4d4;
+  font-size: 21px;
+}
+
+.wallet div {
+  display: grid;
+  gap: 3px;
+}
+
+.wallet small {
+  color: #87774e;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.wallet strong {
+  font-size: 14px;
+}
+
+.tab-bar {
+  position: fixed;
+  z-index: 10;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+  left: 50%;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: calc(100% - 44px);
+  max-width: 476px;
+  padding: 8px 10px 5px;
+  border: 1px solid #ede8d9;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 5px 20px #5143220c;
+  transform: translateX(-50%);
+}
+
+.tab-bar a {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 3px;
+  color: #9a9c8e;
+  text-decoration: none;
+}
+
+.tab-bar a span {
+  font-size: 20px;
+}
+
+.tab-bar a small {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.tab-bar a.active {
+  color: var(--leaf);
+}

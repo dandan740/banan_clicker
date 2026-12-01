@@ -1,21 +1,46 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title> Blank </ion-title>
+    <ion-title>Banana clicker</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Banana clicker</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <main class="game-shell">
+    <section class="orchard-page" aria-label="banan">
+      <p class="eyebrow">banan</p>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>
-      Start with Ionic
-      <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a>
-    </p>
-  </div>
+      <div class="score-card">
+        <span class="score-label">Tvoje banány</span>
+        <strong class="score">{{ game.bananaCount() }}</strong>
+        <span class="score-rate"
+          >Banánů {{ game.bananasPerClick() }} za klik · {{ game.bananasPerSecond() }} za sekundu</span
+        >
+      </div>
+
+      <div class="banana-stage">
+        <span class="sparkle sparkle-one" aria-hidden="true">✦</span>
+        <span class="sparkle sparkle-two" aria-hidden="true">✧</span>
+        <button class="banana-button" type="button" aria-label="Klikni na banán a farmi banány" (click)="clickBanana()">
+          <img src="/assets/7-2-banana-free-download-png.png" alt="Velký žlutý banán" />
+        </button>
+        <span class="tap-hint">Klikni na banán!</span>
+      </div>
+
+      <div class="orchard-note">
+        <span class="note-icon" aria-hidden="true">🌱</span>
+        <p>Každý sad začíná prvním banánem.<br /><strong>Tak do toho, pěstiteli!</strong></p>
+      </div>
+    </section>
+  </main>
 </ion-content>
+
+<nav class="tab-bar" aria-label="Hlavní navigace">
+  <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" aria-current="page">
+    <span aria-hidden="true">🍌</span>
+    <small>SAD</small>
+  </a>
+  <a routerLink="/upgrades" routerLinkActive="active">
+    <span aria-hidden="true">🛒</span>
+    <small>VYLEPŠENÍ</small>
+  </a>
+</nav>

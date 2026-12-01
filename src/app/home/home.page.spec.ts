@@ -1,5 +1,6 @@
 import type { ComponentFixture } from '@angular/core/testing';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { HomePage } from './home.page';
 
@@ -8,6 +9,7 @@ describe('HomePage', () => {
   let fixture: ComponentFixture<HomePage>;
 
   beforeEach(async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
     fixture = TestBed.createComponent(HomePage);
     component = fixture.componentInstance;
     fixture.detectChanges();
@@ -15,5 +17,27 @@ describe('HomePage', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('adds bananas when the banana is tapped', () => {
+    component.clickBanana();
+
+    expect(component.game.bananaCount()).toBe(1);
+  });
+
+  it('purchases an affordable upgrade and increases bananas per click', () => {
+    component.game.bananaCount.set(25);
+
+    component.game.buyUpgrade('gardening-gloves');
+
+    expect(component.game.bananaCount()).toBe(0);
+    expect(component.game.bananasPerClick()).toBe(2);
+  });
+
+  it('does not purchase an upgrade the player cannot afford', () => {
+    component.game.buyUpgrade('gardening-gloves');
+
+    expect(component.game.bananaCount()).toBe(0);
+    expect(component.game.bananasPerClick()).toBe(1);
   });
 });

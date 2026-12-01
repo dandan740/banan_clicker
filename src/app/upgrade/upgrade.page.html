@@ -1,0 +1,57 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Vylepšení</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <main class="game-shell">
+    <section class="upgrades-page" aria-label="Vylepšení">
+      <p class="eyebrow">MALÉ INVESTICE, VELKÁ ÚRODA</p>
+      <h1>Vylepšení <span aria-hidden="true">✨</span></h1>
+      <p class="section-intro">Utrať banány a nech svůj sad růst.</p>
+
+      <div class="upgrade-list">
+        @for (upgrade of game.upgrades(); track upgrade.id) {
+        <article class="upgrade-card">
+          <div class="upgrade-icon" aria-hidden="true">{{ upgrade.icon }}</div>
+          <div class="upgrade-info">
+            <h2>{{ upgrade.name }}</h2>
+            <p>{{ upgrade.description }}</p>
+            <span class="upgrade-level">ÚROVEŇ {{ upgrade.level }}</span>
+          </div>
+          <button
+            class="buy-button"
+            type="button"
+            [disabled]="game.bananaCount() < upgrade.cost"
+            [attr.aria-label]="'Koupit ' + upgrade.name + ' za ' + upgrade.cost + ' banánů'"
+            (click)="game.buyUpgrade(upgrade.id)"
+          >
+            <span>Koupit</span>
+            <strong>🍌 {{ upgrade.cost }}</strong>
+          </button>
+        </article>
+        }
+      </div>
+
+      <div class="wallet">
+        <span aria-hidden="true">🍌</span>
+        <div>
+          <small>TVŮJ ZŮSTATEK</small>
+          <strong>{{ game.bananaCount() }} banánů</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+</ion-content>
+
+<nav class="tab-bar" aria-label="Hlavní navigace">
+  <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+    <span aria-hidden="true">🍌</span>
+    <small>SAD</small>
+  </a>
+  <a routerLink="/upgrades" routerLinkActive="active" aria-current="page">
+    <span aria-hidden="true">🛒</span>
+    <small>VYLEPŠENÍ</small>
+  </a>
+</nav>
