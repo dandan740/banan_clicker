@@ -9,6 +9,7 @@ describe('UpgradePage', () => {
   let fixture: ComponentFixture<UpgradePage>;
 
   beforeEach(() => {
+    localStorage.clear();
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     fixture = TestBed.createComponent(UpgradePage);
     component = fixture.componentInstance;
