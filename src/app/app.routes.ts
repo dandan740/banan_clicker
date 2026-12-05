@@ -10,6 +10,10 @@ export const routes: Routes = [
     loadComponent: () => import('./upgrade/upgrade.page').then((m) => m.UpgradePage),
   },
   {
+    path: 'predpoved',
+    loadComponent: () => import('./predpoved/predpoved.page').then((m) => m.PredpovedPage),
+  },
+  {
     path: '',
     redirectTo: 'home',
     pathMatch: 'full',

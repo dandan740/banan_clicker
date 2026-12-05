@@ -1,27 +1,41 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title>Banana clicker</ion-title>
+    <ion-title>Banan clicker</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
   <main class="game-shell">
-    <section class="orchard-page" aria-label="banan">
-        <div class="score-card">
+    <section class="main-page" aria-label="Hlavní stránka">
+      <div class="score-card">
         <span class="score-label">Tvoje banány</span>
         <strong class="score">{{ game.bananaCount() }}</strong>
         <span class="score-rate"
-          >Banánů  za klik {{ game.bananasPerClick() }} · {{ game.bananasPerSecond() }} banánů za sekundu</span
+          >Banánů za klik {{ game.bananasPerClick() }} · {{ game.bananasPerSecond() }} banánů za sekundu · upgrade ×{{
+          game.upgradeMultiplier().toFixed(1) }}</span
         >
       </div>
 
       <div class="banana-stage">
-        <span class="sparkle sparkle-one" aria-hidden="true">✦</span>
-        <span class="sparkle sparkle-two" aria-hidden="true">✧</span>
-        <button class="banana-button" type="button" aria-label="Klikni na banán a farmi banány" (click)="clickBanana()">
+        <button
+          class="banana-button"
+          type="button"
+          aria-label="Klikni na banán a farmi banány"
+          [disabled]="!game.ready()"
+          (click)="clickBanana()"
+        >
           <img src="/assets/7-2-banana-free-download-png.png" alt="Velký žlutý banán" />
         </button>
         <span class="tap-hint">Klikej na banán</span>
+      </div>
+      <div class="sync-status" role="status" aria-live="polite">
+        <span>
+          @switch (game.syncStatus()) { @case ('syncing') { Synchronizuji postup… } @case ('synced') { Postup
+          synchronizován } @case ('error') { Hra je uložena lokálně, synchronizace se nezdařila } }
+        </span>
+        @if (game.syncStatus() === 'error') {
+        <button type="button" (click)="game.retrySync()">Zkusit znovu</button>
+        }
       </div>
     </section>
   </main>
@@ -35,5 +49,9 @@
   <a routerLink="/upgrades" routerLinkActive="active">
     <span aria-hidden="true">🛒</span>
     <small>VYLEPŠENÍ</small>
+  </a>
+  <a routerLink="/predpoved" routerLinkActive="active">
+    <span aria-hidden="true">☀️</span>
+    <small>PŘEDPOVĚĎ</small>
   </a>
 </nav>

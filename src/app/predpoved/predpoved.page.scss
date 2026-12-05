@@ -1,0 +1,209 @@
+:host {
+  --ink: var(--game-ink);
+  --muted: rgb(34 32 25 / 72%);
+  --leaf: var(--game-ink);
+  --cream: var(--game-paper);
+  display: block;
+}
+
+ion-content {
+  --background: var(--cream);
+}
+
+ion-toolbar {
+  --background: var(--cream);
+  --color: var(--ink);
+  --min-height: 60px;
+}
+
+ion-title {
+  font-size: 19px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.game-shell {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 18px 22px 100px;
+  color: var(--ink);
+}
+
+.stranka-predpovedi {
+  flex: 1;
+}
+
+.eyebrow {
+  margin: 7px 0 8px;
+  color: var(--game-gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.section-intro {
+  margin: 7px 0 21px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.karta-pocasi {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  padding: 23px 15px;
+  border: 1px solid rgb(195 161 72 / 35%);
+  border-radius: 22px;
+  background: var(--game-paper);
+  box-shadow: 0 7px 22px rgb(34 32 25 / 7%);
+}
+
+.ikona-pocasi {
+  font-size: 32px;
+}
+
+.popisek-teploty {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.teplota {
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.nasobic {
+  margin-top: 5px;
+  color: var(--game-amber);
+  font-size: 32px;
+  font-weight: 900;
+}
+
+.popisek-nasobice {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.pruvodce-teplotou {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgb(237 211 89 / 24%);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.pruvodce-teplotou strong {
+  font-size: 13px;
+}
+
+.pruvodce-teplotou p {
+  margin: 5px 0 0;
+  color: var(--muted);
+}
+
+.stav-predpovedi {
+  margin: 17px 0 10px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.stav-predpovedi.uspech {
+  color: var(--game-ink);
+}
+
+.stav-predpovedi.chyba {
+  color: #8c342c;
+}
+
+.tlacitko-obnovit {
+  width: 100%;
+  padding: 13px 16px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--game-yellow);
+  color: var(--game-ink);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.tlacitko-obnovit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.poznamka-polohy,
+.zdroj-dat {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.poznamka-polohy {
+  margin: 12px 0 5px;
+}
+
+.zdroj-dat {
+  margin: 0;
+}
+
+.zdroj-dat a {
+  color: var(--ink);
+}
+
+.tab-bar {
+  position: fixed;
+  z-index: 10;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+  left: 50%;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: calc(100% - 44px);
+  max-width: 476px;
+  padding: 8px 10px 5px;
+  border: 1px solid rgb(195 161 72 / 40%);
+  border-radius: 20px;
+  background: var(--game-paper);
+  box-shadow: 0 5px 20px rgb(34 32 25 / 8%);
+  transform: translateX(-50%);
+}
+
+.tab-bar a {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 3px;
+  color: rgb(34 32 25 / 60%);
+  text-decoration: none;
+}
+
+.tab-bar a span {
+  font-size: 20px;
+}
+
+.tab-bar a small {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.tab-bar a.active {
+  color: var(--leaf);
+}

@@ -1,8 +1,8 @@
 :host {
-  --ink: #263c28;
-  --muted: #829080;
-  --leaf: #397344;
-  --cream: #fffaf0;
+  --ink: var(--game-ink);
+  --muted: rgb(34 32 25 / 72%);
+  --leaf: var(--game-ink);
+  --cream: var(--game-paper);
   display: block;
 }
 
@@ -33,7 +33,7 @@ ion-title {
   color: var(--ink);
 }
 
-.orchard-page {
+.main-page {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -53,10 +53,10 @@ ion-title {
   justify-items: center;
   width: 100%;
   padding: 19px 12px 17px;
-  border: 1px solid #ede8d9;
+  border: 1px solid rgb(195 161 72 / 35%);
   border-radius: 22px;
-  background: #fff;
-  box-shadow: 0 7px 22px #5143220c;
+  background: var(--game-paper);
+  box-shadow: 0 7px 22px rgb(34 32 25 / 7%);
 }
 
 .score-label,
@@ -87,7 +87,7 @@ ion-title {
   padding: 21px;
   border: 0;
   border-radius: 50%;
-  background: radial-gradient(circle, #fff4bd 0, #fff4bd 53%, #fffaf0 54%);
+  background: radial-gradient(circle, var(--game-yellow) 0, var(--game-yellow) 53%, var(--game-paper) 54%);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: transform 120ms ease;
@@ -101,12 +101,12 @@ ion-title {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 10px 8px #73551d26);
+  filter: drop-shadow(0 10px 8px rgb(34 32 25 / 16%));
 }
 
 .sparkle {
   position: absolute;
-  color: #e7ae29;
+  color: var(--game-gold);
   font-size: 24px;
 }
 
@@ -136,7 +136,7 @@ ion-title {
   margin-top: auto;
   padding: 13px 15px;
   border-radius: 16px;
-  background: #edf4e9;
+  background: rgb(237 211 89 / 24%);
 }
 
 .note-icon {
@@ -145,13 +145,35 @@ ion-title {
 
 .orchard-note p {
   margin: 0;
-  color: #68796a;
+  color: var(--game-ink);
   font-size: 12px;
   line-height: 1.6;
 }
 
 .orchard-note strong {
   color: var(--ink);
+}
+
+.sync-status {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.sync-status button {
+  padding: 4px 8px;
+  border: 1px solid rgb(195 161 72 / 55%);
+  border-radius: 8px;
+  background: var(--game-paper);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
 }
 
 .tab-bar {
@@ -161,14 +183,14 @@ ion-title {
   left: 50%;
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   width: calc(100% - 44px);
   max-width: 476px;
   padding: 8px 10px 5px;
-  border: 1px solid #ede8d9;
+  border: 1px solid rgb(195 161 72 / 40%);
   border-radius: 20px;
-  background: #fff;
-  box-shadow: 0 5px 20px #5143220c;
+  background: var(--game-paper);
+  box-shadow: 0 5px 20px rgb(34 32 25 / 8%);
   transform: translateX(-50%);
 }
 
@@ -177,7 +199,7 @@ ion-title {
   justify-items: center;
   gap: 3px;
   padding: 3px;
-  color: #9a9c8e;
+  color: rgb(34 32 25 / 60%);
   text-decoration: none;
 }
 
@@ -186,9 +208,9 @@ ion-title {
 }
 
 .tab-bar a small {
-  font-size: 9px;
+  font-size: 8px;
   font-weight: 800;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
 }
 
 .tab-bar a.active {

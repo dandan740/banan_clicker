@@ -35,3 +35,25 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+:root {
+  --game-paper: #fefefc;
+  --game-gold: #c3a148;
+  --game-yellow: #edd359;
+  --game-amber: #bea429;
+  --game-ink: #222019;
+
+  --ion-background-color: var(--game-paper);
+  --ion-text-color: var(--game-ink);
+  --ion-color-primary: var(--game-amber);
+  --ion-color-primary-rgb: 190, 164, 41;
+  --ion-color-primary-contrast: var(--game-ink);
+  --ion-color-primary-contrast-rgb: 34, 32, 25;
+  --ion-color-primary-shade: #a79024;
+  --ion-color-primary-tint: #c5ae3e;
+}
+
+body {
+  background: var(--game-paper);
+  color: var(--game-ink);
+}

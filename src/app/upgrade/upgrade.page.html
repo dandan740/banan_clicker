@@ -7,9 +7,16 @@
 <ion-content [fullscreen]="true">
   <main class="game-shell">
     <section class="upgrades-page" aria-label="Vylepšení">
-      <p class="eyebrow">MALÉ INVESTICE, VELKÁ ÚRODA</p>
       <h1>Vylepšení <span aria-hidden="true">✨</span></h1>
       <p class="section-intro">Utrať banány a nech svůj sad růst.</p>
+      <div class="wallet">
+        <span aria-hidden="true">🍌</span>
+        <div>
+          <small>TVŮJ ZŮSTATEK</small>
+          <strong>{{ game.bananaCount() }} banánů</strong>
+        </div>
+      </div>
+      <p class="section-intro">Aktuální násobič výnosu: ×{{ game.upgradeMultiplier().toFixed(1) }}</p>
 
       <div class="upgrade-list">
         @for (upgrade of game.upgrades(); track upgrade.id) {
@@ -23,7 +30,7 @@
           <button
             class="buy-button"
             type="button"
-            [disabled]="game.bananaCount() < upgrade.cost"
+            [disabled]="!game.ready() || game.bananaCount() < upgrade.cost"
             [attr.aria-label]="'Koupit ' + upgrade.name + ' za ' + upgrade.cost + ' banánů'"
             (click)="game.buyUpgrade(upgrade.id)"
           >
@@ -34,12 +41,14 @@
         }
       </div>
 
-      <div class="wallet">
-        <span aria-hidden="true">🍌</span>
-        <div>
-          <small>TVŮJ ZŮSTATEK</small>
-          <strong>{{ game.bananaCount() }} banánů</strong>
-        </div>
+      <div class="sync-status" role="status" aria-live="polite">
+        <span>
+          @switch (game.syncStatus()) { @case ('syncing') { Synchronizuji postup… } @case ('synced') { Postup
+          synchronizován } @case ('error') { Hra je uložena lokálně, synchronizace se nezdařila } }
+        </span>
+        @if (game.syncStatus() === 'error') {
+        <button type="button" (click)="game.retrySync()">Zkusit znovu</button>
+        }
       </div>
     </section>
   </main>
@@ -53,5 +62,9 @@
   <a routerLink="/upgrades" routerLinkActive="active" aria-current="page">
     <span aria-hidden="true">🛒</span>
     <small>VYLEPŠENÍ</small>
+  </a>
+  <a routerLink="/predpoved" routerLinkActive="active">
+    <span aria-hidden="true">☀️</span>
+    <small>PŘEDPOVĚĎ</small>
   </a>
 </nav>

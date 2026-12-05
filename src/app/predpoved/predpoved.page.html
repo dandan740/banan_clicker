@@ -1,0 +1,76 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Předpověď</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <main class="game-shell">
+    <section class="stranka-predpovedi" aria-label="Počasí a násobitel vylepšení">
+      <p class="eyebrow">POČASÍ OVLIVŇUJE TVŮJ SAD</p>
+      <h1>Předpověď <span aria-hidden="true">☀️</span></h1>
+      <p class="section-intro">Aktuální teplota upraví výnos všech zakoupených vylepšení.</p>
+
+      <article class="karta-pocasi">
+        <span class="popisek-teploty">AKTUÁLNÍ TEPLOTA</span>
+        @if (predpoved.temperatureCelsius() !== null) {
+        <strong class="teplota">{{ predpoved.temperatureCelsius()?.toFixed(1) }} °C</strong>
+        } @else {
+        <strong class="teplota">-- °C</strong>
+        }
+        <span class="nasobic">×{{ predpoved.upgradeMultiplier().toFixed(1) }}</span>
+        <span class="popisek-nasobice">násobitel výnosu vylepšení</span>
+      </article>
+
+      <div class="pruvodce-teplotou">
+        <strong>Jak násobitel funguje</strong>
+        <p>Při 0 °C je násobič 1×; každých 30 °C navíc ho zvýší o 1×. Rozsah je 0,5× až 2×.</p>
+        <p>Základní klik zůstává stejný; počasí násobí jen výnos z vylepšení.</p>
+      </div>
+
+      @if (predpoved.status() === 'loading') {
+      <p class="stav-predpovedi" role="status" aria-live="polite">
+        @if (predpoved.usingFallbackLocation()) { Poloha zařízení není dostupná, načítám počasí pro Zlín… } @else {
+        Zjišťuji polohu a načítám počasí… }
+      </p>
+      } @else if (predpoved.status() === 'ready' && predpoved.usingFallbackLocation()) {
+      <p class="stav-predpovedi uspech" role="status" aria-live="polite">Počasí je aktuální pro Zlín.</p>
+      } @else if (predpoved.status() === 'ready') {
+      <p class="stav-predpovedi uspech" role="status" aria-live="polite">Počasí je aktuální.</p>
+      } @else if (predpoved.status() === 'error') {
+      <p class="stav-predpovedi chyba" role="alert">{{ predpoved.errorMessage() }}</p>
+      } @else {
+      <p class="stav-predpovedi" role="status">Povol polohu a načti aktuální počasí.</p>
+      }
+
+      <button
+        class="tlacitko-obnovit"
+        type="button"
+        [disabled]="predpoved.status() === 'loading'"
+        (click)="predpoved.refresh()"
+      >
+        {{ predpoved.status() === 'ready' ? 'Aktualizovat počasí' : 'Zjistit aktuální počasí' }}
+      </button>
+
+      <p class="zdroj-dat">
+        Data o počasí poskytuje
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>.
+      </p>
+    </section>
+  </main>
+</ion-content>
+
+<nav class="tab-bar" aria-label="Hlavní navigace">
+  <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+    <span aria-hidden="true">🍌</span>
+    <small>SAD</small>
+  </a>
+  <a routerLink="/upgrades" routerLinkActive="active">
+    <span aria-hidden="true">🛒</span>
+    <small>VYLEPŠENÍ</small>
+  </a>
+  <a routerLink="/predpoved" routerLinkActive="active" aria-current="page">
+    <span aria-hidden="true">☀️</span>
+    <small>PŘEDPOVĚĎ</small>
+  </a>
+</nav>
