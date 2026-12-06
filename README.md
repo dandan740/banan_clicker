@@ -76,5 +76,7 @@ Projekt se otevře v Android Studiu, odkud jej lze spustit na emulátoru nebo p�
 
 ### Ondřej Kurtin
 
-- 
+- Spolupráce na úpravách kódu, ladění chyb a doplňování dílčích detailů napříč komponentami.
+- Testování herní logiky, ukládání postupu, synchronizace a chování při výpadcích či chybách.
+- Ověřování běhu aplikace ve webovém i mobilním prostředí Android a kontrola sestavení před odevzdáním.
 
