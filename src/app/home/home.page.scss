@@ -104,23 +104,6 @@ ion-title {
   filter: drop-shadow(0 10px 8px rgb(34 32 25 / 16%));
 }
 
-.sparkle {
-  position: absolute;
-  color: var(--game-gold);
-  font-size: 24px;
-}
-
-.sparkle-one {
-  top: 28px;
-  left: 3px;
-}
-
-.sparkle-two {
-  top: 65px;
-  right: 0;
-  font-size: 30px;
-}
-
 .tap-hint {
   margin-top: 5px;
   color: var(--leaf);

@@ -59,23 +59,40 @@ export class ForecastService {
     }
   }
 
-  private async getDevicePosition(): Promise<{ latitude: number; longitude: number }> {
-    try {
-      const position = await Geolocation.getCurrentPosition({
-        enableHighAccuracy: false,
-        maximumAge: 300_000,
-        timeout: 60_000,
-        enableLocationFallback: true,
-      });
-      return {
-        latitude: position.coords.latitude,
-        longitude: position.coords.longitude,
-      };
-    } catch {
-      this.usingFallbackLocation.set(true);
-      return ZLIN_COORDINATES;
+  private async getDevicePosition(): Promise<{
+  latitude: number;
+  longitude: number;
+  }> {
+  try {
+    const permissions = await Geolocation.checkPermissions();
+
+    console.log('[GPS] Opravneni:', permissions);
+
+    const position = await Geolocation.getCurrentPosition({
+      enableHighAccuracy: false,
+      maximumAge: 300_000,
+      timeout: 60_000,
+      enableLocationFallback: true,
+    });
+
+    console.log('[GPS] Pozice:', position);
+
+    return {
+      latitude: position.coords.latitude,
+      longitude: position.coords.longitude,
+    };
+
+  } catch (error: unknown) {
+    console.error('[GPS] Chyba:', error);
+
+    if (error instanceof Error) {
+      console.error('[GPS] Message:', error.message);
+      console.error('[GPS] Stack:', error.stack);
     }
+      this.usingFallbackLocation.set(true);
+     return ZLIN_COORDINATES;
   }
+}
 
   private readTemperature(payload: unknown): number {
     if (typeof payload !== 'object' || payload === null || !('current' in payload)) {
